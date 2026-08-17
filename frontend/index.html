@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaint Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<header>
+    <h1>Apartment / PG Complaint Management</h1>
+    <p>Report issues and track their resolution</p>
+</header>
+
+<main>
+
+    <!-- Message -->
+    <div id="message"></div>
+
+    <!-- Complaint Form -->
+    <section class="card">
+
+        <h2 id="formTitle">Submit a Complaint</h2>
+
+        <form id="complaintForm">
+
+            <input type="hidden" id="complaintId">
+
+            <div class="form-grid">
+
+                <div>
+                    <label>Resident Name *</label>
+                    <input
+                        type="text"
+                        id="residentName"
+                        placeholder="Enter resident name"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <label>Room / Flat Number *</label>
+                    <input
+                        type="text"
+                        id="roomNumber"
+                        placeholder="Example: A-101"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <label>Contact Information *</label>
+                    <input
+                        type="text"
+                        id="contact"
+                        placeholder="Phone or email"
+                        required
+                    >
+                </div>
+
+                <div>
+                    <label>Complaint Category *</label>
+                    <select id="category" required>
+                        <option value="">Select category</option>
+                        <option value="Electricity">Electricity</option>
+                        <option value="Plumbing">Plumbing</option>
+                        <option value="Water Supply">Water Supply</option>
+                        <option value="Internet">Internet</option>
+                        <option value="Housekeeping">Housekeeping</option>
+                        <option value="Maintenance">Maintenance</option>
+                        <option value="Security">Security</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label>Priority</label>
+                    <select id="priority">
+                        <option value="Low">Low</option>
+                        <option value="Medium" selected>Medium</option>
+                        <option value="High">High</option>
+                        <option value="Critical">Critical</option>
+                    </select>
+                </div>
+
+            </div>
+
+            <label>Description *</label>
+            <textarea
+                id="description"
+                rows="4"
+                placeholder="Describe the problem..."
+                required
+            ></textarea>
+
+            <label>Additional Information</label>
+            <textarea
+                id="additionalInfo"
+                rows="3"
+                placeholder="Any additional information..."
+            ></textarea>
+
+            <div class="buttons">
+                <button type="submit" class="primary">
+                    Submit Complaint
+                </button>
+
+                <button
+                    type="button"
+                    class="secondary"
+                    id="cancelEdit"
+                    onclick="resetForm()"
+                    style="display:none;"
+                >
+                    Cancel Edit
+                </button>
+            </div>
+
+        </form>
+    </section>
+
+
+    <!-- Complaint List -->
+    <section class="card">
+
+        <div class="list-header">
+            <h2>Complaints</h2>
+
+            <button
+                class="secondary"
+                onclick="loadComplaints()"
+            >
+                Refresh
+            </button>
+        </div>
+
+        <!-- Search and Filters -->
+        <div class="filters">
+
+            <input
+                type="text"
+                id="search"
+                placeholder="Search complaints..."
+            >
+
+            <select id="filterCategory">
+                <option value="">All Categories</option>
+                <option value="Electricity">Electricity</option>
+                <option value="Plumbing">Plumbing</option>
+                <option value="Water Supply">Water Supply</option>
+                <option value="Internet">Internet</option>
+                <option value="Housekeeping">Housekeeping</option>
+                <option value="Maintenance">Maintenance</option>
+                <option value="Security">Security</option>
+                <option value="Other">Other</option>
+            </select>
+
+            <select id="filterStatus">
+                <option value="">All Statuses</option>
+                <option value="Pending">Pending</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Resolved">Resolved</option>
+                <option value="Cancelled">Cancelled</option>
+            </select>
+
+            <select id="filterPriority">
+                <option value="">All Priorities</option>
+                <option value="Low">Low</option>
+                <option value="Medium">Medium</option>
+                <option value="High">High</option>
+                <option value="Critical">Critical</option>
+            </select>
+
+        </div>
+
+        <div id="complaintList">
+            Loading complaints...
+        </div>
+
+    </section>
+
+</main>
+
+<!-- Complaint Details Modal -->
+<div id="modal" class="modal">
+
+    <div class="modal-content">
+
+        <button
+            class="close"
+            onclick="closeModal()"
+        >
+            &times;
+        </button>
+
+        <h2>Complaint Details</h2>
+
+        <div id="complaintDetails"></div>
+
+    </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
